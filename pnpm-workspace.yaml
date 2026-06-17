@@ -7,15 +7,28 @@ allowBuilds:
 
 overrides:
   oxc-walker: link:.
-  vite: "catalog:"
-  vitest: "catalog:"
+  vite: "https://pkg.pr.new/voidzero-dev/vite-plus/@voidzero-dev/vite-plus-core@1856"
+  vitest: "4.1.9"
 
 verifyDepsBeforeRun: install
 trustPolicy: no-downgrade
+blockExoticSubdeps: false
+minimumReleaseAge: 60
+minimumReleaseAgeExclude:
+  - "@voidzero-dev/*"
+  - vite-plus
+  - "@vitest/*"
+  - vite
+  - vitest
+  - "@oxc-project/*"
+  - "@oxlint/*"
+  - oxlint
+  - oxfmt
+  - oxlint-tsgolint
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
-  vitest: npm:@voidzero-dev/vite-plus-test@latest
-  vite-plus: latest
+  vite: "https://pkg.pr.new/voidzero-dev/vite-plus/@voidzero-dev/vite-plus-core@1856"
+  vitest: "4.1.9"
+  vite-plus: "https://pkg.pr.new/voidzero-dev/vite-plus@1856"
 peerDependencyRules:
   allowAny:
     - vite
