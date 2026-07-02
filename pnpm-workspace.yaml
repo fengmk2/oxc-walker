@@ -1,3 +1,30 @@
+minimumReleaseAge: 60
+minimumReleaseAgeExclude:
+  - vite-plus
+  - "@voidzero-dev/*"
+  - "@oxc-project/*"
+  - "@oxlint/*"
+  - "@oxfmt/*"
+  - "@oxlint-tsgolint/*"
+  - "@rolldown/*"
+  - "@tsdown/*"
+  - oxlint
+  - oxfmt
+  - oxlint-tsgolint
+  - tsdown
+  - rolldown
+  - oxc-parser
+  - "@oxc-parser/*"
+  - "@voidzero-dev/vite-plus-core@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-darwin-arm64@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-darwin-x64@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
+  - "vite-plus@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251"
 packages:
   - playground
 
@@ -11,11 +38,15 @@ overrides:
   vitest: "catalog:"
 
 verifyDepsBeforeRun: install
-trustPolicy: no-downgrade
+# oxc packages are published by the oxc project itself, so they are exempt from
+# pnpm 11's default `minimumReleaseAge` (1 day) supply-chain gate. Without this,
+# renovate bumps to a freshly released oxc-parser fail `vp install` in CI until
+# the packages are 24h old.
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
-  vitest: npm:@voidzero-dev/vite-plus-test@latest
-  vite-plus: latest
+  vite: npm:@voidzero-dev/vite-plus-core@0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251
+  vitest: 4.1.9
+  vite-plus: 0.0.0-commit.1d7ba811f0e456640b0e761e8e8acf77d1ad3251
+  "@vitest/coverage-v8": 4.1.9
 peerDependencyRules:
   allowAny:
     - vite
